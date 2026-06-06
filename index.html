@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- <link rel="icon" type="image/svg+xml" href="/" /> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moncy Yohannan - Creative Developer | Designer</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="error-box" style="color: red; background: white; position: fixed; top: 0; left: 0; z-index: 9999; width: 100%; white-space: pre-wrap; font-family: monospace;"></div>
+    <script>
+      window.onerror = function(msg, url, line, col, error) { 
+        document.getElementById("error-box").innerText += msg + "\n" + (error && error.stack ? error.stack : "") + "\n\n"; 
+      }; 
+      window.onunhandledrejection = function(event) { 
+        document.getElementById("error-box").innerText += "Unhandled promise rejection: " + event.reason + "\n\n"; 
+      };
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
